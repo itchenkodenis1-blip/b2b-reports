@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2B Matching Intelligence — Отчёт для ООО «Транспортные технологии»</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<style>
+:root {
+  --bg: #09090b; --bg2: #0f0f12; --card: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.06); --text: #fafafa; --text2: #a1a1aa; --text3: #71717a;
+  --accent: #6366f1; --green: #22c55e; --yellow: #eab308; --red: #ef4444; --blue: #3b82f6;
+  --radius: 12px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+.container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+h1 { font-size: 28px; margin-bottom: 8px; }
+h2 { font-size: 20px; margin: 32px 0 16px; color: var(--accent); }
+h3 { font-size: 16px; margin: 24px 0 12px; }
+.subtitle { color: var(--text2); font-size: 14px; margin-bottom: 32px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.stat { text-align: center; padding: 24px; }
+.stat-value { font-size: 32px; font-weight: 700; color: var(--accent); }
+.stat-label { font-size: 13px; color: var(--text2); margin-top: 4px; }
+.badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge-green { background: rgba(34,197,94,0.15); color: var(--green); }
+.badge-yellow { background: rgba(234,179,8,0.15); color: var(--yellow); }
+.badge-red { background: rgba(239,68,68,0.15); color: var(--red); }
+.badge-blue { background: rgba(59,130,246,0.15); color: var(--blue); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: var(--bg2); font-weight: 600; color: var(--text2); font-size: 12px; text-transform: uppercase; }
+.truncate { max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text3); font-size: 13px; text-align: center; }
+.radar-item { display: flex; align-items: flex-start; gap: 12px; padding: 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; }
+.radar-icon { font-size: 24px; flex-shrink: 0; }
+.radar-title { font-weight: 600; margin-bottom: 4px; }
+.radar-desc { color: var(--text2); font-size: 13px; }
+.score-bar { height: 8px; background: var(--bg2); border-radius: 4px; overflow: hidden; margin-top: 8px; }
+.score-fill { height: 100%; border-radius: 4px; transition: width 0.5s; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🎯 B2B Matching Intelligence</h1>
+  <p class="subtitle">Отчёт для ООО «Транспортные технологии» · Краснодар · Автоматический анализ</p>
+  
+  <div class="grid">
+    <div class="card stat">
+      <div class="stat-value">11</div>
+      <div class="stat-label">Тендеров в базе</div>
+    </div>
+    <div class="card stat">
+      <div class="stat-value">63.7 млн ₽</div>
+      <div class="stat-label">Общая сумма тендеров</div>
+    </div>
+    <div class="card stat">
+      <div class="stat-value">64%</div>
+      <div class="stat-label">Макс. скоринг</div>
+    </div>
+    <div class="card stat">
+      <div class="stat-value">3</div>
+      <div class="stat-label">Оборонных тендера</div>
+    </div>
+  </div>
+
+  <h2>📋 Профиль компании</h2>
+  <div class="card">
+    <table>
+      <tr><th>Параметр</th><th>Значение</th></tr>
+      <tr><td>Компания</td><td>ООО «Транспортные технологии»</td></tr>
+      <tr><td>Город</td><td>Краснодар, Краснодарский край</td></tr>
+      <tr><td>Деятельность</td><td>Лазерная резка металла, сварка металлоконструкций, монтаж</td></tr>
+      <tr><td>ОКПД2</td><td>25.11, 25.12, 25.61, 25.62, 43.99, 41.20</td></tr>
+      <tr><td>Оборонные заказы</td><td><span class="badge badge-green">Есть допуск</span></td></tr>
+      <tr><td>Объём</td><td>600 тонн (известный заказ)</td></tr>
+      <tr><td>Сайт</td><td><span class="badge badge-red">Отсутствует</span></td></tr>
+    </table>
+  </div>
+
+  <h2>🏆 Топ-3 тендера (лучшие совпадения)</h2>
+  <div class="card">
+    <table>
+      <tr><th>Тендер</th><th>Регион</th><th>Бюджет</th><th>Скор</th></tr>
+      <tr>
+        <td class="truncate">Изготовление и монтаж металлоконструкции, огнезащита (проект МиТОК)</td>
+        <td>Севастополь</td>
+        <td>63.7 млн ₽</td>
+        <td><span class="badge badge-yellow">64% COLD</span></td>
+      </tr>
+      <tr>
+        <td class="truncate">Строительно-монтажные работы по реконструкции фасада</td>
+        <td>Краснодар</td>
+        <td>2.8 млн ₽</td>
+        <td><span class="badge badge-yellow">61% COLD</span></td>
+      </tr>
+      <tr>
+        <td class="truncate">Выполнение сварочных работ</td>
+        <td>Краснодар</td>
+        <td>1.2 млн ₽</td>
+        <td><span class="badge badge-yellow">58% COLD</span></td>
+      </tr>
+    </table>
+  </div>
+
+  <h2>📡 Система «Радар» — Бонусный анализ</h2>
+  <p style="color:var(--text2);margin-bottom:16px;font-size:14px">На основе данных профиля компании. Без API — из открытых источников.</p>
+
+  <div class="radar-item">
+    <div class="radar-icon">📋</div>
+    <div>
+      <div class="radar-title">Регуляторный радар</div>
+      <div class="radar-desc">
+        <strong>Найдено:</strong> Транспортный ЭДО (дедлайн 01.09.2026) — касается всех перевозчиков и грузоотправителей.<br>
+        <strong>Влияние на компанию:</strong> Среднее. Компания производитель, не перевозчик, но может быть грузоотправителем.<br>
+        <strong>Рекомендация:</strong> Проверить, нужно ли переходить на ЭДО при отправке продукции клиентам.
+      </div>
+      <div class="score-bar"><div class="score-fill" style="width:45%;background:var(--yellow)"></div></div>
+    </div>
+  </div>
+
+  <div class="radar-item">
+    <div class="radar-icon">🛒</div>
+    <div>
+      <div class="radar-title">Закупочный радар</div>
+      <div class="radar-desc">
+        <strong>Найдено:</strong> 11 тендеров на 63.7 млн ₽ в нише металлоконструкций.<br>
+        <strong>Проблема:</strong> Все тендеры — COLD (макс. 64%). Причина: универсальные запросы vs специфика компании.<br>
+        <strong>Рекомендация:</strong> Искать тендеры с ключевыми словами «лазерная резка», «сварка металлоконструкций», «оборонные заказы».
+      </div>
+      <div class="score-bar"><div class="score-fill" style="width:64%;background:var(--yellow)"></div></div>
+    </div>
+  </div>
+
+  <div class="radar-item">
+    <div class="radar-icon">🏁</div>
+    <div>
+      <div class="radar-title">Радар конкурентов</div>
+      <div class="radar-desc">
+        <strong>Конкуренты в базе:</strong> Лазер93, Рез23, КРЗМИ, РАЗРЕЗ23.РУ<br>
+        <strong>Анализ:</strong> Все из Краснодарского края. Конкуренция высокая в коммерческом сегменте.<br>
+        <strong>Ваше преимущество:</strong> Оборонные заказы (допуск) — меньше конкурентов.<br>
+        <strong>Рекомендация:</strong> Фокус на оборонку + госзакупки, где меньше конкуренция.
+      </div>
+      <div class="score-bar"><div class="score-fill" style="width:70%;background:var(--green)"></div></div>
+    </div>
+  </div>
+
+  <div class="radar-item">
+    <div class="radar-icon">🏭</div>
+    <div>
+      <div class="radar-title">Радар поставщиков</div>
+      <div class="radar-desc">
+        <strong>Потребность:</strong> Металлопрокат, расходные материалы для сварки, огнезащитные составы.<br>
+        <strong>Возможность:</strong> Поиск альтернативных поставщиков сырья для снижения себестоимости.<br>
+        <strong>Рекомендация:</strong> Мониторинг цен на металлопрокат (Мечел, НЛМК, Северсталь) — разница до 15%.
+      </div>
+      <div class="score-bar"><div class="score-fill" style="width:50%;background:var(--yellow)"></div></div>
+    </div>
+  </div>
+
+  <div class="radar-item">
+    <div class="radar-icon">💰</div>
+    <div>
+      <div class="radar-title">Поиск точек экономии</div>
+      <div class="radar-desc">
+        <strong>Потери:</strong> Нет сайта → нет входящего трафика → все лиды через холодные звонки/Авито.<br>
+        <strong>Экономия:</strong> Сайт + SEO = 20-50 входящих заявок/мес (вместо 0).<br>
+        <strong>Ещё:</strong> Карточка в Яндекс.Картах/2ГИС = бесплатный трафик (белый список Минцифры).<br>
+        <strong>Итого:</strong> ~100-200к/мес потенциального дохода от сайта.
+      </div>
+      <div class="score-bar"><div class="score-fill" style="width:80%;background:var(--green)"></div></div>
+    </div>
+  </div>
+
+  <div class="radar-item">
+    <div class="radar-icon">⚙️</div>
+    <div>
+      <div class="radar-title">Автоматизация (1 процесс/мес)</div>
+      <div class="radar-desc">
+        <strong>Что автоматизировать:</strong> Поиск тендеров (сейчас вручную).<br>
+        <strong>Как:</strong> B2B Matching Intelligence — парсинг + scoring + алерты.<br>
+        <strong>Результат:</strong> 10-20 релевантных тендеров/мес вместо 2-3 найденных вручную.
+      </div>
+      <div class="score-bar"><div class="score-fill" style="width:90%;background:var(--green)"></div></div>
+    </div>
+  </div>
+
+  <div class="radar-item">
+    <div class="radar-icon">📊</div>
+    <div>
+      <div class="radar-title">Еженедельный отчёт собственнику</div>
+      <div class="radar-desc">
+        <strong>Что в отчёте:</strong> Новые тендеры, статус откликов, действия конкурентов, изменения в регуляторике.<br>
+        <strong>Формат:</strong> PDF/Email каждую пятницу.<br>
+        <strong>Ценность:</strong> Всегда в курсе — без необходимости «ковыряться» в интернете.
+      </div>
+      <div class="score-bar"><div class="score-fill" style="width:60%;background:var(--yellow)"></div></div>
+    </div>
+  </div>
+
+  <h2>💡 Рекомендации (на основе данных)</h2>
+  <div class="card">
+    <ol style="padding-left:20px;color:var(--text2)">
+      <li><strong>Срочно:</strong> Создать карточку в Яндекс.Картах и 2ГИС (бесплатно, белый список Минцифры).</li>
+      <li><strong>Бизнес:</strong> Запустить простой лендинг (1-2 страницы) с описанием услуг + контакты.</li>
+      <li><strong>Продажи:</strong> Откликнуться на 2-3 оборонных тендера (если есть допуск).</li>
+      <li><strong>Маркетинг:</strong> Разместить портфолио работ на Авито (сейчас только контакты).</li>
+      <li><strong>Долгосрочно:</strong> Подключить мониторинг тендеров (B2B Matching) для автоматического поиска.</li>
+    </ol>
+  </div>
+
+  <h2>📈 Следующие шаги</h2>
+  <div class="card">
+    <table>
+      <tr><th>Шаг</th><th>Срок</th><th>Результат</th></tr>
+      <tr><td>Карточка в Яндекс.Картах/2ГИС</td><td>1-2 дня</td><td>Бесплатный трафик</td></tr>
+      <tr><td>Простой лендинг</td><td>3-5 дней</td><td>Входящие заявки</td></tr>
+      <tr><td>Отклик на оборонный тендер</td><td>1 неделя</td><td>Контракт 5-15 млн ₽</td></tr>
+      <tr><td>B2B Matching (подписка)</td><td>1 месяц</td><td>10-20 тендеров/мес</td></tr>
+    </table>
+  </div>
+
+  <div class="footer">
+    <p>Отчёт сформирован автоматически · B2B Matching Intelligence · Система «Радар»</p>
+    <p style="margin-top:8px">Данные из открытых источников · Дата: 28 августа 2026</p>
+    <p style="margin-top:8px;color:var(--text3)">ℹ️ Это бесплатный тестовый отчёт. Сформирован только из тех данных, которые были предоставлены.</p>
+    <p style="margin-top:8px;color:var(--text3)">⚠️ При большем объёме данных (ИНН, полный профиль, история закупок) аналитика будет точнее.</p>
+    <p style="margin-top:12px;color:var(--accent)">Хотите такой же отчёт для вашей компании? <a href="https://t.me/denis_site" style="color:var(--accent)">Напишите нам</a></p>
+  </div>
+</div>
+</body>
+</html>
